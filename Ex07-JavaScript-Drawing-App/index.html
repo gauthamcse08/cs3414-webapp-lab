@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex 07 - JavaScript Drawing Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Canvas Sketch Studio</h1>
+            <span>CS3414 &bull; Experiment 07</span>
+        </header>
+
+        <div class="toolbar">
+            <div class="tool-group">
+                <button class="tool active" data-tool="brush">Brush</button>
+                <button class="tool" data-tool="eraser">Eraser</button>
+                <button class="tool" data-tool="line">Line</button>
+                <button class="tool" data-tool="rect">Rectangle</button>
+                <button class="tool" data-tool="circle">Circle</button>
+            </div>
+            <div class="tool-group">
+                <label>Color <input type="color" id="colorPicker" value="#1e3a8a"></label>
+                <label>Size <input type="range" id="sizePicker" min="1" max="30" value="4"> <span id="sizeVal">4</span>px</label>
+                <label class="checkbox"><input type="checkbox" id="fillToggle"> Fill</label>
+            </div>
+            <div class="tool-group">
+                <button id="undoBtn" class="action">Undo</button>
+                <button id="clearBtn" class="action danger">Clear</button>
+                <button id="saveBtn" class="action success">Save PNG</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrap">
+            <canvas id="canvas" width="900" height="500"></canvas>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

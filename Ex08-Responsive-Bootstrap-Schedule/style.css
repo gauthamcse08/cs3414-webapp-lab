@@ -1,0 +1,15 @@
+.hero-banner {
+    background: linear-gradient(135deg, #1d4ed8, #0f172a);
+    border-radius: 14px;
+}
+.course-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-radius: 12px;
+}
+.course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12) !important;
+}
+.table th, .table td {
+    padding: 0.85rem;
+}

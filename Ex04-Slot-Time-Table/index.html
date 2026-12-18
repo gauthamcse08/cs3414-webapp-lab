@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex 04 - Slot Time Table</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="college">SAVEETHA ENGINEERING COLLEGE (AUTONOMOUS)</div>
+            <h1>SLOT TIME TABLE</h1>
+            <p class="meta">
+                <span><strong>Name:</strong> [YOUR NAME]</span>
+                <span><strong>Register Number:</strong> [YOUR REG NO]</span>
+                <span><strong>Department:</strong> CSE</span>
+                <span><strong>Semester:</strong> Odd 2026–2027</span>
+            </p>
+        </header>
+
+        <section class="table-wrap">
+            <table class="timetable">
+                <thead>
+                    <tr>
+                        <th>Day / Time</th>
+                        <th>8:00 - 10:00</th>
+                        <th>10:00 - 12:00</th>
+                        <th>12:00 - 1:00</th>
+                        <th>1:00 - 3:00</th>
+                        <th>3:00 - 5:00</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Monday</th>
+                        <td class="slot-fwad">CS3414<br>FWAD Lab</td>
+                        <td class="slot-dsa">CS3301<br>DSA</td>
+                        <td rowspan="6" class="lunch">L<br>U<br>N<br>C<br>H</td>
+                        <td class="slot-free">FREE</td>
+                        <td class="slot-eng">GE3151<br>Communication</td>
+                    </tr>
+                    <tr>
+                        <th>Tuesday</th>
+                        <td class="slot-math">MA3151<br>Discrete Maths</td>
+                        <td class="slot-fwad">CS3414<br>FWAD</td>
+                        <td class="slot-dbms">CS3492<br>DBMS Lab</td>
+                        <td class="slot-free">FREE</td>
+                    </tr>
+                    <tr>
+                        <th>Wednesday</th>
+                        <td class="slot-free">FREE</td>
+                        <td class="slot-os">CS3451<br>Operating Systems</td>
+                        <td class="slot-ment">Mentor Meet</td>
+                        <td class="slot-dsa">CS3301<br>DSA Lab</td>
+                    </tr>
+                    <tr>
+                        <th>Thursday</th>
+                        <td class="slot-dbms">CS3492<br>DBMS</td>
+                        <td class="slot-math">MA3151<br>Discrete Maths</td>
+                        <td class="slot-fwad">CS3414<br>FWAD Lab</td>
+                        <td class="slot-free">FREE</td>
+                    </tr>
+                    <tr>
+                        <th>Friday</th>
+                        <td class="slot-os">CS3451<br>OS Lab</td>
+                        <td class="slot-free">FREE</td>
+                        <td class="slot-eng">GE3151<br>Communication</td>
+                        <td class="slot-dsa">CS3301<br>DSA</td>
+                    </tr>
+                    <tr>
+                        <th>Saturday</th>
+                        <td class="slot-free">FREE</td>
+                        <td class="slot-dbms">CS3492<br>DBMS</td>
+                        <td class="slot-math">MA3151<br>Tutorial</td>
+                        <td class="slot-free">Club Activity</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="table-wrap">
+            <h2>Course Details</h2>
+            <table class="legend">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>CS3414</td><td>Fundamentals of Web Application Development</td></tr>
+                    <tr><td>2</td><td>CS3301</td><td>Data Structures and Algorithms</td></tr>
+                    <tr><td>3</td><td>CS3492</td><td>Database Management Systems</td></tr>
+                    <tr><td>4</td><td>CS3451</td><td>Operating Systems</td></tr>
+                    <tr><td>5</td><td>MA3151</td><td>Discrete Mathematics</td></tr>
+                    <tr><td>6</td><td>GE3151</td><td>Professional Communication</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>

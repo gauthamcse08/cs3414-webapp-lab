@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex 09 - Event Registration Prototype (Figma)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="event-panel">
+            <span class="pill">TechFest 2026 &bull; Saveetha Campus</span>
+            <h1>Annual Innovation &amp; Web Hackathon</h1>
+            <p class="desc">Join student builders, designers, and engineers for a full-day hands-on showcase featuring workshops, UI challenges, and live project demos.</p>
+
+            <div class="details">
+                <div><strong>Date</strong><span>15 January 2027</span></div>
+                <div><strong>Time</strong><span>09:00 AM – 04:30 PM</span></div>
+                <div><strong>Venue</strong><span>Main Auditorium, Block C</span></div>
+                <div><strong>Fee</strong><span>Free for Students</span></div>
+            </div>
+
+            <div class="tracks">
+                <h2>Event Tracks</h2>
+                <ul>
+                    <li>Web App Development Sprint</li>
+                    <li>UI/UX Design Challenge (Figma)</li>
+                    <li>AI &amp; Data Science Mini-Expo</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <h2>Register Now</h2>
+            <p class="sub">Fill in your details to reserve your digital pass.</p>
+            <form id="regForm">
+                <label>Full Name
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </label>
+                <label>Register Number
+                    <input type="text" id="regNo" placeholder="e.g. 2600XXXX" required>
+                </label>
+                <label>College Email
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </label>
+                <label>Department
+                    <select id="dept" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>AIDS</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>MECH</option>
+                    </select>
+                </label>
+                <label>Preferred Track
+                    <select id="track" required>
+                        <option value="">Select Track</option>
+                        <option>Web App Development Sprint</option>
+                        <option>UI/UX Design Challenge (Figma)</option>
+                        <option>AI &amp; Data Science Mini-Expo</option>
+                    </select>
+                </label>
+                <button type="submit">Complete Registration</button>
+            </form>
+
+            <div id="confirmation" class="confirm hidden"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

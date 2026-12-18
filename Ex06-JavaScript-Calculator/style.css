@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; color: #f8fafc;
+}
+.app { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 720px; width: 100%; }
+.calculator {
+    background: #1e293b; border-radius: 20px; padding: 20px;
+    width: 330px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    border: 1px solid #334155;
+}
+.calc-header { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+.display {
+    background: #0f172a; border-radius: 14px; padding: 16px;
+    text-align: right; margin-bottom: 16px; min-height: 90px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+}
+.expression { font-size: 14px; color: #94a3b8; word-break: break-all; }
+.result { font-size: 32px; font-weight: 700; word-break: break-all; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.key {
+    height: 58px; border-radius: 12px; border: none;
+    background: #334155; color: #f8fafc; font-size: 20px; font-weight: 600;
+    cursor: pointer; transition: transform 0.08s ease, background 0.15s ease;
+}
+.key:hover { background: #475569; }
+.key:active { transform: scale(0.96); }
+.key.action { background: #475569; color: #e2e8f0; }
+.key.operator { background: #2563eb; }
+.key.operator:hover { background: #1d4ed8; }
+.key.equals { background: #10b981; }
+.key.equals:hover { background: #059669; }
+.key.zero { grid-column: span 2; }
+.history {
+    background: #1e293b; border-radius: 20px; padding: 20px;
+    width: 260px; max-height: 440px; overflow-y: auto;
+    border: 1px solid #334155; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.history-head h2 { font-size: 16px; }
+.history-head button { background: #334155; color: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+#historyList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+#historyList li { background: #0f172a; padding: 10px 12px; border-radius: 10px; font-size: 13px; text-align: right; }
+#historyList li.empty { text-align: center; color: #64748b; background: transparent; }
+#historyList li strong { display: block; font-size: 16px; color: #34d399; }

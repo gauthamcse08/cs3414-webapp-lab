@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Courtyard - Ex 05 Restaurant Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Spice Courtyard</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#team">Chefs</a>
+            <a href="#reserve">Reserve</a>
+        </nav>
+        <div class="cart-pill" id="cartCount">Order: 0</div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="tag">South Indian &amp; Continental Kitchen</span>
+            <h1>Fresh Spices. Warm Hospitality.</h1>
+            <p>Crafted daily with hand-ground spices, local farm produce, and timeless recipes in Chennai.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#reserve" class="btn btn-outline">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section">
+        <div class="section-head">
+            <h2>Our Signature Menu</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="starters">Starters</button>
+                <button class="filter-btn" data-category="mains">Mains</button>
+                <button class="filter-btn" data-category="desserts">Desserts</button>
+                <button class="filter-btn" data-category="drinks">Drinks</button>
+            </div>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="about" class="section alt">
+        <div class="about-grid">
+            <div>
+                <h2>Our Story</h2>
+                <p>Founded with a passion for authentic coastal and traditional recipes, Spice Courtyard brings families and friends together over vibrant flavors and cozy ambience.</p>
+                <ul class="highlights">
+                    <li>100% fresh daily ingredients</li>
+                    <li>Dedicated vegetarian &amp; vegan dishes</li>
+                    <li>Open daily: 11:00 AM – 11:00 PM</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Order Summary</h3>
+                <ul id="cartList"><li class="muted">No items added yet.</li></ul>
+                <div class="total-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">&#8377;0</strong>
+                </div>
+                <button class="btn btn-primary full" id="clearCartBtn">Clear Order</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section">
+        <h2>Meet Our Culinary Team</h2>
+        <div class="team-grid">
+            <article class="team-card">
+                <div class="avatar">AR</div>
+                <h3>Chef Aravind Rajan</h3>
+                <p>Executive Chef &bull; Heritage Spices</p>
+            </article>
+            <article class="team-card">
+                <div class="avatar">MN</div>
+                <h3>Chef Meera Nair</h3>
+                <p>Head of Coastal &amp; Tandoor Kitchen</p>
+            </article>
+            <article class="team-card">
+                <div class="avatar">DK</div>
+                <h3>Chef Deepak Kumar</h3>
+                <p>Pastry &amp; Artisan Desserts</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="reserve" class="section alt">
+        <div class="reserve-box">
+            <h2>Reserve a Table</h2>
+            <p class="muted">Book your dining slot in seconds.</p>
+            <form id="reserveForm">
+                <div class="form-row">
+                    <input type="text" id="guestName" placeholder="Full Name" required>
+                    <input type="tel" id="guestPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="guestDate" required>
+                    <input type="time" id="guestTime" required>
+                    <select id="guestCount">
+                        <option value="2">2 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="8">8+ Guests</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary full">Confirm Reservation</button>
+            </form>
+            <p id="reserveMessage" class="success-msg"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Spice Courtyard</strong> &bull; Thandalam Road, Chennai &bull; +91 98765 43210</p>
+        <p>CS3414 Experiment 05 &bull; Name: [YOUR NAME] | Register No: [YOUR REG NO]</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
