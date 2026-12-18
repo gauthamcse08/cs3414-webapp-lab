@@ -110,8 +110,8 @@ HTML_CONTENT = """<!DOCTYPE html>
         </table>
 
         <div class="footer">
-            <span>Name: <strong>[YOUR NAME]</strong></span>
-            <span>Register No: <strong>[YOUR REG NO]</strong></span>
+            <span>Name: <strong>Krish Gautham.R</strong></span>
+            <span>Register No: <strong>26018767</strong></span>
         </div>
     </main>
 </body>

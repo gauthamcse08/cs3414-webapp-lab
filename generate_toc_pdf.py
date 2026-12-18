@@ -202,12 +202,12 @@ def build_toc_pdf():
     sign_table = Table(
         [
             [
-                Paragraph("Name: ____________________________", decl_style),
-                Paragraph("Register Number: ____________________", decl_style),
+                Paragraph("Name: Krish Gautham.R", decl_style),
+                Paragraph("Register Number: 26018767", decl_style),
             ],
             [
-                Paragraph("Date: ____________________________", decl_style),
-                Paragraph("Learner Signature: ___________________", decl_style),
+                Paragraph("Date:", decl_style),
+                Paragraph("Learner Signature:", decl_style),
             ],
         ],
         colWidths=[92 * mm, 83 * mm],

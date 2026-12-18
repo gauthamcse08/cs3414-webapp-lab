@@ -14,7 +14,7 @@ To create a clean, color-coded HTML and CSS Slot Time Table displaying the weekl
 Open `index.html` in any web browser.
 
 ## Customization
-Update `[YOUR NAME]`, `[YOUR REG NO]`, and your actual course slots inside `index.html`.
+Update `Krish Gautham.R`, `26018767`, and your actual course slots inside `index.html`.
 
 ## Output
 ![Ex 04 Slot Time Table Output](./output.png)

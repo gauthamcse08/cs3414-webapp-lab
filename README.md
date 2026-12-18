@@ -2,8 +2,8 @@
 
 Laboratory Record Repository containing all 9 experiments.
 
-- **Name:** [YOUR NAME]
-- **Register Number:** [YOUR REG NO]
+- **Name:** Krish Gautham.R
+- **Register Number:** 26018767
 - **Repository:** https://github.com/gauthamcse08/cs3414-webapp-lab
 - **GitHub Profile:** https://github.com/gauthamcse08
 
