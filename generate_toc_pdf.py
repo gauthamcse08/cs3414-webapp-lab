@@ -1,24 +1,32 @@
-"""Generate scannable QR codes and a print-ready Table of Contents PDF for CS3414."""
+"""Generate scannable QR codes and a complete 4-page CS3414 Lab Record PDF."""
 
 from pathlib import Path
 import qrcode
+from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
     Image,
+    PageBreak,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
     Table,
     TableStyle,
-    PageBreak,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
 QR_DIR = BASE_DIR / "qr_codes"
-PDF_PATH = BASE_DIR / "CS3414-Table-of-Contents-with-QR.pdf"
+HEADER_IMG = BASE_DIR / "assets" / "saveetha_header.jpg"
+TOC_PDF_PATH = BASE_DIR / "CS3414-Table-of-Contents-with-QR.pdf"
+COMPLETE_PDF_PATH = BASE_DIR / "CS3414-Lab-Record-Complete.pdf"
+
+ORIGINAL_PDF = Path(
+    r"C:\Users\acer\.gemini\antigravity\brain\e4fa598d-73da-448b-b931-20c5db8c2ac4"
+    r"\.user_uploaded\media_1797614536545_00278f4d.pdf"
+)
 
 REPO_BASE = "https://github.com/gauthamcse08/cs3414-webapp-lab/blob/main"
 
@@ -76,7 +84,7 @@ def build_table(rows_data, styles, include_blank_row=False):
     data = [[
         Paragraph("Exp.<br/>No.", header_style),
         Paragraph("Date", header_style),
-        Paragraph("Experiment Title &amp; GitHub Link", header_style),
+        Paragraph("Experiment Title", header_style),
         Paragraph("QR Code", header_style),
         Paragraph("Marks", header_style),
         Paragraph("Sign", header_style),
@@ -88,12 +96,12 @@ def build_table(rows_data, styles, include_blank_row=False):
         generate_qr(url, qr_path)
 
         display_url = (
-            f"https://github.com/gauthamcse08/cs3414-webapp-lab/<br/>"
+            "https://github.com/gauthamcse08/cs3414-webapp-lab/<br/>"
             f"blob/main/{rel_path}"
         )
         cell_html = (
-            f"<b>{title}</b><br/><br/>"
-            f"<font size='7.8' color='#1e3a8a'><link href='{url}'>{display_url}</link></font>"
+            f"{title}<br/><br/>"
+            f"<font size='7.8' color='#000000'><link href='{url}'>{display_url}</link></font>"
         )
         data.append([
             Paragraph(str(exp_no), center_style),
@@ -108,7 +116,7 @@ def build_table(rows_data, styles, include_blank_row=False):
         data.append(["", "", "", "", "", ""])
 
     col_widths = [13 * mm, 23 * mm, 79 * mm, 28 * mm, 16 * mm, 16 * mm]
-    row_heights = [13 * mm] + [28 * mm] * (len(data) - 1)
+    row_heights = [13 * mm] + [27.5 * mm] * (len(data) - 1)
 
     table = Table(data, colWidths=col_widths, rowHeights=row_heights, repeatRows=1)
     table.setStyle(TableStyle([
@@ -120,58 +128,39 @@ def build_table(rows_data, styles, include_blank_row=False):
         ("RIGHTPADDING", (2, 1), (2, -1), 6),
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
     ]))
     return table
 
 
-def build_pdf():
+def build_toc_pdf():
     QR_DIR.mkdir(exist_ok=True)
     styles = getSampleStyleSheet()
 
     doc = SimpleDocTemplate(
-        str(PDF_PATH),
+        str(TOC_PDF_PATH),
         pagesize=A4,
         leftMargin=17 * mm,
         rightMargin=17 * mm,
-        topMargin=14 * mm,
-        bottomMargin=14 * mm,
+        topMargin=12 * mm,
+        bottomMargin=12 * mm,
         title="CS3414 - Table of Contents with QR Codes",
     )
 
-    college_style = ParagraphStyle(
-        "College",
+    heading_style = ParagraphStyle(
+        "Heading",
         parent=styles["Normal"],
-        fontName="Times-Bold",
+        fontName="Times-Roman",
         fontSize=15,
-        textColor=colors.HexColor("#1e3a8a"),
         alignment=1,
         leading=19,
     )
-    sub_college_style = ParagraphStyle(
-        "SubCollege",
-        parent=styles["Normal"],
-        fontName="Times-Roman",
-        fontSize=9.5,
-        textColor=colors.HexColor("#0f766e"),
-        alignment=1,
-        leading=13,
-    )
-    heading_style = ParagraphStyle(
-        "Heading",
+    course_style = ParagraphStyle(
+        "Course",
         parent=styles["Normal"],
         fontName="Times-Roman",
         fontSize=14,
         alignment=1,
         leading=18,
-    )
-    course_style = ParagraphStyle(
-        "Course",
-        parent=styles["Normal"],
-        fontName="Times-Bold",
-        fontSize=13,
-        alignment=1,
-        leading=17,
     )
     decl_style = ParagraphStyle(
         "Decl",
@@ -181,16 +170,25 @@ def build_pdf():
         leading=16,
     )
 
-    story = [
-        Paragraph("SAVEETHA ENGINEERING COLLEGE (AUTONOMOUS)", college_style),
-        Paragraph("Affiliated to Anna University | Approved by AICTE", sub_college_style),
-        Spacer(1, 5 * mm),
+    story = []
+    if HEADER_IMG.exists():
+        # Preserve original 828x133 aspect ratio
+        header_w = 112 * mm
+        header_h = header_w * (133 / 828)
+        banner = Image(str(HEADER_IMG), width=header_w, height=header_h)
+        banner.hAlign = "CENTER"
+        story.append(banner)
+        story.append(Spacer(1, 5 * mm))
+    else:
+        story.append(Paragraph("SAVEETHA ENGINEERING COLLEGE (AUTONOMOUS)", heading_style))
+        story.append(Spacer(1, 3 * mm))
+
+    story.extend([
         Paragraph("Table of Contents", heading_style),
         Paragraph("CS3414 - Fundamentals of Web Application Development", course_style),
         Spacer(1, 5 * mm),
         build_table(EXPERIMENTS[:7], styles, include_blank_row=False),
         PageBreak(),
-        Paragraph("Table of Contents (Continued)", heading_style),
         Spacer(1, 4 * mm),
         build_table(EXPERIMENTS[7:], styles, include_blank_row=True),
         Spacer(1, 14 * mm),
@@ -199,21 +197,21 @@ def build_pdf():
             decl_style,
         ),
         Spacer(1, 10 * mm),
-    ]
+    ])
 
     sign_table = Table(
         [
             [
-                Paragraph("Name: __________________________________", decl_style),
-                Paragraph("Register Number: _______________________", decl_style),
+                Paragraph("Name: ____________________________", decl_style),
+                Paragraph("Register Number: ____________________", decl_style),
             ],
             [
-                Paragraph("Date: __________________________________", decl_style),
-                Paragraph("Learner Signature: ______________________", decl_style),
+                Paragraph("Date: ____________________________", decl_style),
+                Paragraph("Learner Signature: ___________________", decl_style),
             ],
         ],
         colWidths=[92 * mm, 83 * mm],
-        rowHeights=[12 * mm, 12 * mm],
+        rowHeights=[11 * mm, 11 * mm],
     )
     sign_table.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
@@ -222,9 +220,32 @@ def build_pdf():
     story.append(sign_table)
 
     doc.build(story)
-    print(f"Generated {len(EXPERIMENTS)} QR codes in {QR_DIR}")
-    print(f"Generated PDF: {PDF_PATH}")
+    print(f"Generated TOC PDF: {TOC_PDF_PATH}")
+
+
+def build_complete_pdf():
+    if not ORIGINAL_PDF.exists():
+        print("Original PDF not found; skipping 4-page merge.")
+        return
+
+    orig = PdfReader(str(ORIGINAL_PDF))
+    toc = PdfReader(str(TOC_PDF_PATH))
+    writer = PdfWriter()
+
+    # Original Pages 1 & 2 (Cover Page + Bonafide Certificate)
+    writer.add_page(orig.pages[0])
+    writer.add_page(orig.pages[1])
+
+    # New Pages 3 & 4 (Table of Contents with user's GitHub links & QR codes)
+    for page in toc.pages:
+        writer.add_page(page)
+
+    with open(COMPLETE_PDF_PATH, "wb") as f:
+        writer.write(f)
+
+    print(f"Generated complete 4-page PDF: {COMPLETE_PDF_PATH}")
 
 
 if __name__ == "__main__":
-    build_pdf()
+    build_toc_pdf()
+    build_complete_pdf()
