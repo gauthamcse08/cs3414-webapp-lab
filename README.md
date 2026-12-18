@@ -4,7 +4,8 @@ Laboratory Record Repository containing all 9 experiments.
 
 - **Name:** [YOUR NAME]
 - **Register Number:** [YOUR REG NO]
-- **GitHub:** https://github.com/gauthamcse08
+- **Repository:** https://github.com/gauthamcse08/cs3414-webapp-lab
+- **GitHub Profile:** https://github.com/gauthamcse08
 
 ## Table of Contents
 
