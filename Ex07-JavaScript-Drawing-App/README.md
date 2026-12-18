@@ -23,7 +23,7 @@ To build an interactive browser-based drawing application using the HTML5 `<canv
 Open `index.html` in any web browser.
 
 ## Output
-*(Add your browser screenshot here.)*
+![Ex 07 JavaScript Drawing App Output](./output.png)
 
 ## Result
 The interactive JavaScript drawing application was developed and tested successfully.

@@ -71,7 +71,7 @@ b.delete()
 ```
 
 ## Output
-*(Add your Django Admin and browser output screenshots here.)*
+![Ex 02 Django ORM Output](./output.png)
 
 ## Result
 The Django ORM web application was implemented successfully with database migrations, admin registration, filtering, and aggregation queries.

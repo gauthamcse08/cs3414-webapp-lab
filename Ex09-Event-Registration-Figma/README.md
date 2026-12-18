@@ -26,7 +26,7 @@ To design an interactive **Event Registration** UI/UX prototype in Figma and imp
 Open `index.html` in a browser to test the registration flow matching the design spec.
 
 ## Output
-*(Add your Figma frame screenshots and prototype link here.)*
+![Ex 09 Event Registration Prototype Output](./output.png)
 
 ## Result
 The Event Registration UI design specification and interactive preview were created successfully.

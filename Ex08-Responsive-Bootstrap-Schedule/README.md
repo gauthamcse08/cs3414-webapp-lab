@@ -20,7 +20,7 @@ To design a responsive academic schedule dashboard (**CAMU Schedule**) using Boo
 Open `index.html` in any web browser (internet connection loads Bootstrap 5 CDN).
 
 ## Output
-*(Add desktop and mobile view screenshots here.)*
+![Ex 08 Responsive Bootstrap Schedule Output](./output.png)
 
 ## Result
 The responsive CAMU Schedule web page was created successfully using Bootstrap 5.

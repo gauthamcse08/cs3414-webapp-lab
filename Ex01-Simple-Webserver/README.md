@@ -23,7 +23,7 @@ python mywebserver.py
 Then open `http://localhost:8000` in your browser.
 
 ## Output
-*(Add your browser screenshot here after running the program.)*
+![Ex 01 Simple Webserver Output](./output.png)
 
 ## Result
 The simple Python web server was implemented and executed successfully, serving the HTML page on `http://localhost:8000`.

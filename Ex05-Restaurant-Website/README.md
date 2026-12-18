@@ -23,7 +23,7 @@ To design and develop a responsive, interactive restaurant website (**Spice Cour
 Open `index.html` directly in any browser.
 
 ## Output
-*(Add screenshots of Home, Menu, Order Summary, and Reservation sections here.)*
+![Ex 05 Restaurant Website Output](./output.png)
 
 ## Result
 The interactive restaurant website was built and verified successfully.

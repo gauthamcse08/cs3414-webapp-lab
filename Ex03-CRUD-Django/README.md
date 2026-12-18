@@ -31,7 +31,7 @@ Open `http://127.0.0.1:8000/` in your browser.
 | `/admin/` | Django Admin panel |
 
 ## Output
-*(Add screenshots of List, Create, Edit, and Delete pages here.)*
+![Ex 03 Django CRUD Output](./output.png)
 
 ## Result
 The Django CRUD web application was developed and verified with all four database operations.

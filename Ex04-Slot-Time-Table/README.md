@@ -17,7 +17,7 @@ Open `index.html` in any web browser.
 Update `[YOUR NAME]`, `[YOUR REG NO]`, and your actual course slots inside `index.html`.
 
 ## Output
-*(Add your browser screenshot here.)*
+![Ex 04 Slot Time Table Output](./output.png)
 
 ## Result
 The Slot Time Table web page was designed and displayed successfully using HTML and CSS.

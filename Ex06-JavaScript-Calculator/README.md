@@ -22,7 +22,7 @@ To develop a functional and responsive calculator using HTML, CSS, and JavaScrip
 Open `index.html` in any browser.
 
 ## Output
-*(Add your browser screenshot here.)*
+![Ex 06 JavaScript Calculator Output](./output.png)
 
 ## Result
 The JavaScript calculator was implemented and tested successfully.
